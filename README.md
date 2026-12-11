@@ -38,3 +38,16 @@ python uiux_spec/icones_tool/icones.py get "lucide:trash" --format tsx --out Tra
 ## 研究证据
 
 `uiux_spec/research` 保留 Penpot、Plane、cal.com/cal.diy、shadcn/ui、Motion Primitives 与 Icônes 的源码审计结论。克隆仓库已清理，报告与生成数据保留在本仓库中。
+
+## 致谢与借鉴仓库
+
+本规范在自主整理前，逐仓读取并归纳了以下开源实现的设计机制、组件合同、动效行为与工程边界：
+
+- [Penpot](https://github.com/penpot/penpot)：三层 Token、组件状态变量、双色焦点环与专业工具的间距/层级实践。
+- [Plane](https://github.com/makeplane/plane)：Canvas/Surface/Layer 深度合同、同层 Hover、`propel`/`blocks` 边界与具名容器查询。
+- [cal.com/cal.diy](https://github.com/calcom/cal.diy)：状态色三档、Token 别名、CVA 复合变体、Loading 防重复与尺寸稳定。
+- [shadcn/ui](https://github.com/shadcn-ui/ui)：OKLCH 语义配对、圆角派生、正交主题轴、Typeset、Registry 源码分发与组件文档验收。
+- [Motion Primitives](https://github.com/ibelick/motion-primitives)：Shared Layout、退出生命周期、Text Effect、Carousel 与无限动效实现。
+- [Icônes](https://github.com/x121381/icones)：Iconify 浏览、即时搜索、Agent 工具与静态数据思路；本仓库的图标索引和离线生成工具受此启发。
+
+同时感谢 [UI · UX Dex](https://uiuxdex.com/en) 与 [Nielsen Norman Group UI Elements Glossary](https://www.nngroup.com/articles/ui-elements-glossary/)，它们帮助确认了大量组件术语、易混淆组件与无障碍语义。以上项目与资料只用于研究、归纳与本地调用能力建设；所有许可证与出处已尽量在研究报告和 `THIRD_PARTY_LICENSES.md` 中标明。
