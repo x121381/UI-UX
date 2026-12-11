@@ -1,0 +1,296 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "check": "DOCX 存在且非空",
+      "pass": true,
+      "evidence": "178269"
+    },
+    {
+      "check": "24 个编号章节且连续",
+      "pass": true,
+      "evidence": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]"
+    },
+    {
+      "check": "二级标题覆盖充分",
+      "pass": true,
+      "evidence": "141"
+    },
+    {
+      "check": "正文与表格规模",
+      "pass": true,
+      "evidence": "976 段 / 101 表"
+    },
+    {
+      "check": "无目录占位或 TODO",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "check": "目录已生成且条目数匹配",
+      "pass": true,
+      "evidence": "167 / 167"
+    },
+    {
+      "check": "目录每项均有真实页码",
+      "pass": true,
+      "evidence": "167"
+    },
+    {
+      "check": "目录页码顺序有效",
+      "pass": true,
+      "evidence": "[2, 2, 9]…[88, 89, 89]"
+    },
+    {
+      "check": "目录含第 1 与第 24 章",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "check": "所有表格铺满版心（WPS 舍入差 ≤2 twips）",
+      "pass": true,
+      "evidence": "[]"
+    },
+    {
+      "check": "A4 与 2.5cm 页边距",
+      "pass": true,
+      "evidence": "21.00cm / 2.50cm"
+    },
+    {
+      "check": "首页无页眉页脚且正文页启用",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "check": "保留原生 TOC 域",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "check": "目录含内部链接与页码域",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "check": "页脚含 PAGE 与 NUMPAGES",
+      "pass": true,
+      "evidence": "[' PAGE ', ' NUMPAGES ']"
+    },
+    {
+      "check": "页脚总页数已刷新",
+      "pass": true,
+      "evidence": "['第 ', '2', ' 页 / 共 ', '89', ' 页']"
+    },
+    {
+      "check": "PDF 已导出且有有效签名",
+      "pass": true,
+      "evidence": "899090"
+    },
+    {
+      "check": "v2.0 源文件保持原大小",
+      "pass": true,
+      "evidence": "67920"
+    },
+    {
+      "check": "文档元数据",
+      "pass": true,
+      "evidence": ""
+    }
+  ],
+  "details": {
+    "tocFirst": [
+      {
+        "style": "toc 1",
+        "text": "文档信息\t2",
+        "page": 2
+      },
+      {
+        "style": "toc 2",
+        "text": "修订记录\t2",
+        "page": 2
+      },
+      {
+        "style": "toc 1",
+        "text": "阅读指南\t9",
+        "page": 9
+      },
+      {
+        "style": "toc 2",
+        "text": "相对 v2.0 的关键修复\t9",
+        "page": 9
+      },
+      {
+        "style": "toc 2",
+        "text": "四条快速规则\t9",
+        "page": 9
+      }
+    ],
+    "tocLast": [
+      {
+        "style": "toc 2",
+        "text": "24.1 本次五仓库源码研究\t87",
+        "page": 87
+      },
+      {
+        "style": "toc 2",
+        "text": "24.2 原有辅助工程参考\t88",
+        "page": 88
+      },
+      {
+        "style": "toc 2",
+        "text": "24.3 证据到章节的映射\t88",
+        "page": 88
+      },
+      {
+        "style": "toc 2",
+        "text": "24.4 术语表\t89",
+        "page": 89
+      },
+      {
+        "style": "toc 2",
+        "text": "24.5 最简执行口径\t89",
+        "page": 89
+      }
+    ],
+    "tocChapters": [
+      {
+        "style": "toc 1",
+        "text": "文档信息\t2",
+        "page": 2
+      },
+      {
+        "style": "toc 1",
+        "text": "阅读指南\t9",
+        "page": 9
+      },
+      {
+        "style": "toc 1",
+        "text": "1 规范定位与核心原则\t11",
+        "page": 11
+      },
+      {
+        "style": "toc 1",
+        "text": "2 自主设计决策模型\t14",
+        "page": 14
+      },
+      {
+        "style": "toc 1",
+        "text": "3 色彩与主题 Token\t17",
+        "page": 17
+      },
+      {
+        "style": "toc 1",
+        "text": "4 字体与排版\t22",
+        "page": 22
+      },
+      {
+        "style": "toc 1",
+        "text": "5 间距、尺寸、圆角与层级\t26",
+        "page": 26
+      },
+      {
+        "style": "toc 1",
+        "text": "6 图标与图形语言\t30",
+        "page": 30
+      },
+      {
+        "style": "toc 1",
+        "text": "7 应用外壳、导航与自主布局\t33",
+        "page": 33
+      },
+      {
+        "style": "toc 1",
+        "text": "8 响应式、容器查询与上下文保持\t36",
+        "page": 36
+      },
+      {
+        "style": "toc 1",
+        "text": "9 组件行为合同\t39",
+        "page": 39
+      },
+      {
+        "style": "toc 1",
+        "text": "10 表单与数据输入\t43",
+        "page": 43
+      },
+      {
+        "style": "toc 1",
+        "text": "11 数据、表格与专业视图\t46",
+        "page": 46
+      },
+      {
+        "style": "toc 1",
+        "text": "12 加载、空态、错误与高风险操作\t49",
+        "page": 49
+      },
+      {
+        "style": "toc 1",
+        "text": "13 动效、转场与滚动稳定性\t53",
+        "page": 53
+      },
+      {
+        "style": "toc 1",
+        "text": "14 移动端、触摸与桌面多输入\t57",
+        "page": 57
+      },
+      {
+        "style": "toc 1",
+        "text": "15 AI Agent 与自动化\t60",
+        "page": 60
+      },
+      {
+        "style": "toc 1",
+        "text": "16 文案、国际化与无障碍\t63",
+        "page": 63
+      },
+      {
+        "style": "toc 1",
+        "text": "17 性能与感知性能\t66",
+        "page": 66
+      },
+      {
+        "style": "toc 1",
+        "text": "18 安全、隐私与信任界面\t68",
+        "page": 68
+      },
+      {
+        "style": "toc 1",
+        "text": "19 自主设计执行流程\t71",
+        "page": 71
+      },
+      {
+        "style": "toc 1",
+        "text": "20 交付物、协作与设计系统治理\t74",
+        "page": 74
+      },
+      {
+        "style": "toc 1",
+        "text": "21 质量门禁与测试矩阵\t77",
+        "page": 77
+      },
+      {
+        "style": "toc 1",
+        "text": "22 既有项目迁移与采用路线\t80",
+        "page": 80
+      },
+      {
+        "style": "toc 1",
+        "text": "23 附录：Token 参考实现\t83",
+        "page": 83
+      },
+      {
+        "style": "toc 1",
+        "text": "24 研究依据、参考仓库与术语\t87",
+        "page": 87
+      }
+    ],
+    "dataTables": 84,
+    "counts": {
+      "paragraphs": 976,
+      "h1": 26,
+      "h2": 141,
+      "tables": 101,
+      "toc": 167
+    }
+  }
+}

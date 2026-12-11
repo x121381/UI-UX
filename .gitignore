@@ -1,0 +1,25 @@
+# Workspace delivery files only; unrelated exploration artifacts stay out of Git.
+chrome-*/
+desktop-agent-ui-skill/
+
+# Validation probes and scratch captures from earlier document inspection.
+uiux_spec/_com_probe.*
+uiux_spec/_layout_probe.*
+uiux_spec/dump.txt
+uiux_spec/inspect_*.py
+uiux_spec/make_probe.py
+uiux_spec/probe_libs.py
+uiux_spec/verify_builder.py
+uiux_spec/inspect_docx.py
+uiux_spec/inspect_styles.py
+uiux_spec/inspect_xml.py
+uiux_spec/calc_contrast.py
+uiux_spec/render_spec_preview.ps1
+
+# Generated Python bytecode.
+__pycache__/
+*.py[cod]
+
+# Local logs and temporary exchange files.
+*.log
+*.tmp

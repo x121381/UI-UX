@@ -1,0 +1,333 @@
+# Icônes
+
+> Icônes is an icon explorer for 273 open source icon sets (581,500 icons), powered by Iconify. Every icon has an id in the form `prefix:name`, for example `mdi:home`. The prefix is the id of the icon set. Deprecated icon sets are hidden by default and excluded from collection and icon search.
+
+## Use the website
+
+- `https://icones.js.org/collection/all?s=home`: search all icon sets for "home".
+- `https://icones.js.org/collection/all?category=UI%2024px&variant=Line`: filter all icon sets by collection category and variation (`Line`, `Filled`, `Duotone`, `Color`, `Pixel`, `Animated`). Separate multiple categories or variants with commas, for example `?category=UI%2024px,Material&variant=Line,Filled`.
+- `https://icones.js.org/settings`: configure appearance, edit, add, or hide icon name templates, and manage offline caching (auto-cache favorites, prefer caching full collections), download collections for offline use (`?tab=collections`), and filter collections by license (`?tab=licenses`). These preferences are saved in the current browser. Use the icon detail's "Choose name case" menu to select a visible template for copied names, or use `get_icon` with `format: "id"` to retrieve a name from the selected template.
+- `https://icones.js.org/collection/favorited?s=home`: search only the user's favorited icon sets.
+- `https://icones.js.org/collection/mdi?s=arrow`: search one icon set.
+- `https://icones.js.org/collection/mdi?category=Navigation`: show the icons of one or more categories of an icon set (separate multiple values with commas, for example `?category=Navigation,Arrows`).
+- `https://icones.js.org/collection/mdi?icon=mdi:home`: show one icon, with copy, download, and related/similar icons matched by shape, name, and meaning (add `&similar=all` or `&similar=favorites` to search across collections).
+- `https://icones.js.org/collection/lucide`: browse and draw-to-search icons (the drawing canvas is open by default; pass `?draw=0` to hide it, or `?draw=<encoded>` to share a drawing).
+- `https://icones.js.org/collection/lucide?view=graph`: open the experimental interactive fisheye icon relation graph (add `&icon=lucide:home` to center on a selected icon, or `&s=arrow` to show search results alongside related icons unless `&searchOnly=1` is set).
+- `https://icones.js.org/bag#mdi:home,carbon:add`: show a shared bag (a list of icons, separated by commas). The user can add the icons to their own bag.
+
+The search (`s`) uses the [fzf syntax](https://github.com/junegunn/fzf#search-syntax): `home outline` matches both words, `home | house` either word, `'home` the exact text, `^home` the start of the name, `home$` the end, and `!outline` excludes a word. In `/collection/all`, the names start with the set id, so `^mdi: home` searches only in `mdi`. Encode the query in the URL, for example `?s=home%20!outline`.
+
+In a browser with WebMCP (`document.modelContext`), the page registers these tools: `list_collections`, `get_collection`, `search_icons`, `match_icons_by_sketch`, `find_similar_icons`, `get_icon` (SVG, Vue, React, Svelte, CSS and more, with the license and categories), `open_icon`, `get_bag` (with a share link of the bag), `add_to_bag` and `remove_from_bag`.
+
+Pass `license` to `list_collections` or `search_icons` to match one or more license IDs. Collection summaries and the static index include `licenseId`.
+
+## Icon name templates
+
+Templates combine placeholders with literal text. For the icon `mdi:home-outline`, the two fields are `{collection}` (`mdi`) and `{name}` (`home-outline`). Add a case modifier inside either placeholder to change how that field is written.
+
+| Placeholder | Result |
+| --- | --- |
+| `{collection}` | `mdi` |
+| `{name}` | `home-outline` |
+| `{name\|camel}` | `homeOutline` |
+| `{name\|pascal}` | `HomeOutline` |
+| `{collection\|camel}{name\|pascal}` | `mdiHomeOutline` |
+| `{collection\|pascal}{name\|pascal}` | `MdiHomeOutline` |
+
+- Use `{collection}:{name}` for an Iconify ID, `{collection}/{name}` for a path, or `{collection}-{name}` for a kebab-case name.
+- Write prefixes, suffixes, and brackets directly into the template. `i-{collection}-{name}` produces `i-mdi-home-outline` and `icon-[{collection}--{name}]` produces `icon-[mdi--home-outline]`.
+- Use case modifiers for component names. `<Icon{collection|pascal}{name|pascal} />` produces `<IconMdiHomeOutline />` and `{name|pascal}Icon` produces `HomeOutlineIcon`.
+- Use `{{` for a literal opening brace. Unknown fields and modifiers are copied as written.
+
+## Static data
+
+These JSON files do not need JavaScript:
+
+- [https://icones.js.org/collections.json](https://icones.js.org/collections.json): index of all icon sets, with id, name, icon count, category and license.
+- `https://icones.js.org/collections/{prefix}-meta.json`: names of all icons in one set, with categories.
+- `https://icones.js.org/collections/{prefix}.json`: the full icon set in the [Iconify JSON format](https://iconify.design/docs/types/iconify-json.html), with the SVG bodies.
+
+## Get the SVG of one icon
+
+Icônes gets SVGs from the Iconify API:
+
+- `https://api.iconify.design/{prefix}/{name}.svg`, for example https://api.iconify.design/mdi/home.svg
+- Add `?color=%23ff0000` to set the color, or `?height=24` to set the size.
+
+Check the license of the icon set before you use an icon. Some licenses require attribution.
+
+## Icon sets
+
+- [Material Symbols](https://icones.js.org/collections/material-symbols-meta.json): `material-symbols`, 15816 icons, Apache 2.0
+- [Material Symbols Light](https://icones.js.org/collections/material-symbols-light-meta.json): `material-symbols-light`, 15881 icons, Apache 2.0
+- [Google Material Icons](https://icones.js.org/collections/ic-meta.json): `ic`, 10955 icons, Apache 2.0
+- [Material Design Icons](https://icones.js.org/collections/mdi-meta.json): `mdi`, 7447 icons, Apache 2.0
+- [Material Design Light](https://icones.js.org/collections/mdi-light-meta.json): `mdi-light`, 284 icons, Apache 2.0
+- [Material Line Icons](https://icones.js.org/collections/line-md-meta.json): `line-md`, 1218 icons, MIT
+- [Solar](https://icones.js.org/collections/solar-meta.json): `solar`, 10152 icons, CC BY 4.0
+- [Tabler Icons](https://icones.js.org/collections/tabler-meta.json): `tabler`, 6898 icons, MIT
+- [IconOven](https://icones.js.org/collections/iconoven-meta.json): `iconoven`, 18236 icons, MIT
+- [coolicons](https://icones.js.org/collections/coolicons-meta.json): `coolicons`, 28770 icons, MIT
+- [Iconaut](https://icones.js.org/collections/iconaut-meta.json): `iconaut`, 6888 icons, MIT
+- [Boxicons](https://icones.js.org/collections/boxicons-meta.json): `boxicons`, 3768 icons, MIT
+- [MingCute Icon](https://icones.js.org/collections/mingcute-meta.json): `mingcute`, 4526 icons, Apache 2.0
+- [Keyline Icons](https://icones.js.org/collections/keyline-icons-meta.json): `keyline-icons`, 19432 icons, MIT
+- [Remix Icon](https://icones.js.org/collections/ri-meta.json): `ri`, 3188 icons, Apache 2.0
+- [Myna UI Icons](https://icones.js.org/collections/mynaui-meta.json): `mynaui`, 2622 icons, MIT
+- [andrsrxn/icons](https://icones.js.org/collections/andrsrxn-meta.json): `andrsrxn`, 3317 icons, MIT
+- [NoviAir Light](https://icones.js.org/collections/noviair-light-meta.json): `noviair-light`, 2001 icons, CC BY 4.0
+- [NoviAir](https://icones.js.org/collections/noviair-meta.json): `noviair`, 2001 icons, CC BY 4.0
+- [Griddy Icons](https://icones.js.org/collections/griddy-icons-meta.json): `griddy-icons`, 2010 icons, MIT
+- [IconaMoon](https://icones.js.org/collections/iconamoon-meta.json): `iconamoon`, 1781 icons, CC BY 4.0
+- [Iconoir](https://icones.js.org/collections/iconoir-meta.json): `iconoir`, 1671 icons, MIT
+- [Lucide](https://icones.js.org/collections/lucide-meta.json): `lucide`, 2181 icons, ISC
+- [Lucide Extended](https://icones.js.org/collections/lucide-extended-meta.json): `lucide-extended`, 3108 icons, ISC
+- [Lucide Lab](https://icones.js.org/collections/lucide-lab-meta.json): `lucide-lab`, 373 icons, ISC
+- [Unicons](https://icones.js.org/collections/uil-meta.json): `uil`, 1215 icons, Apache 2.0
+- [TDesign Icons](https://icones.js.org/collections/tdesign-meta.json): `tdesign`, 2358 icons, MIT
+- [Sargam Icons](https://icones.js.org/collections/si-meta.json): `si`, 1299 icons, MIT
+- [Majesticons](https://icones.js.org/collections/majesticons-meta.json): `majesticons`, 760 icons, MIT
+- [css.gg](https://icones.js.org/collections/gg-meta.json): `gg`, 704 icons, MIT
+- [Flowbite Icons](https://icones.js.org/collections/flowbite-meta.json): `flowbite`, 751 icons, MIT
+- [Vadivam](https://icones.js.org/collections/vadivam-meta.json): `vadivam`, 2070 icons, MIT
+- [Basil](https://icones.js.org/collections/basil-meta.json): `basil`, 493 icons, CC BY 4.0
+- [Pixelarticons](https://icones.js.org/collections/pixelarticons-meta.json): `pixelarticons`, 1036 icons, MIT
+- [Pixel Icon](https://icones.js.org/collections/pixel-meta.json): `pixel`, 578 icons, CC BY 4.0
+- [Akar Icons](https://icones.js.org/collections/akar-icons-meta.json): `akar-icons`, 454 icons, MIT
+- [ProIcons](https://icones.js.org/collections/proicons-meta.json): `proicons`, 544 icons, MIT
+- [Typicons](https://icones.js.org/collections/typcn-meta.json): `typcn`, 336 icons, CC BY-SA 4.0
+- [Meteor Icons](https://icones.js.org/collections/meteor-icons-meta.json): `meteor-icons`, 409 icons, MIT
+- [Prime Icons](https://icones.js.org/collections/prime-meta.json): `prime`, 313 icons, MIT
+- [Circum Icons](https://icones.js.org/collections/circum-meta.json): `circum`, 288 icons, Mozilla Public License 2.0
+- [Feather Icon](https://icones.js.org/collections/fe-meta.json): `fe`, 255 icons, MIT
+- [EOS Icons](https://icones.js.org/collections/eos-icons-meta.json): `eos-icons`, 253 icons, MIT
+- [Bitcoin Icons](https://icones.js.org/collections/bitcoin-icons-meta.json): `bitcoin-icons`, 330 icons, MIT
+- [Humbleicons](https://icones.js.org/collections/humbleicons-meta.json): `humbleicons`, 286 icons, MIT
+- [Unicons Monochrome](https://icones.js.org/collections/uim-meta.json): `uim`, 298 icons, Apache 2.0
+- [Unicons Thin Line](https://icones.js.org/collections/uit-meta.json): `uit`, 216 icons, Apache 2.0
+- [Unicons Solid](https://icones.js.org/collections/uis-meta.json): `uis`, 190 icons, Apache 2.0
+- [Gridicons](https://icones.js.org/collections/gridicons-meta.json): `gridicons`, 207 icons, GPL 2.0
+- [Oreo Doodle Icons](https://icones.js.org/collections/doodle-icons-meta.json): `doodle-icons`, 204 icons, MIT
+- [Mono Icons](https://icones.js.org/collections/mi-meta.json): `mi`, 180 icons, MIT
+- [Cuida Icons](https://icones.js.org/collections/cuida-meta.json): `cuida`, 182 icons, Apache 2.0
+- [WeUI Icon](https://icones.js.org/collections/weui-meta.json): `weui`, 162 icons, MIT
+- [Duoicons](https://icones.js.org/collections/duo-icons-meta.json): `duo-icons`, 91 icons, MIT
+- [SVG Spinners](https://icones.js.org/collections/svg-spinners-meta.json): `svg-spinners`, 46 icons, MIT
+- [IconMind](https://icones.js.org/collections/iconmind-meta.json): `iconmind`, 31722 icons, MIT
+- [UIX Icons Regular](https://icones.js.org/collections/uix-meta.json): `uix`, 23322 icons, MIT
+- [UIX Icons Sharp](https://icones.js.org/collections/uix-sharp-meta.json): `uix-sharp`, 23322 icons, MIT
+- [UIX Icons Solid](https://icones.js.org/collections/uix-solid-meta.json): `uix-solid`, 23322 icons, MIT
+- [Kineticons](https://icones.js.org/collections/kineticons-meta.json): `kineticons`, 8550 icons, MIT
+- [with icons](https://icones.js.org/collections/withicons-meta.json): `withicons`, 7000 icons, MIT
+- [Reicon](https://icones.js.org/collections/reicon-meta.json): `reicon`, 6572 icons, MIT
+- [Huge Icons](https://icones.js.org/collections/hugeicons-meta.json): `hugeicons`, 6114 icons, MIT
+- [Lets Icons](https://icones.js.org/collections/lets-icons-meta.json): `lets-icons`, 1528 icons, CC BY 4.0
+- [Ultimate free icons](https://icones.js.org/collections/streamline-ultimate-meta.json): `streamline-ultimate`, 1999 icons, CC BY 4.0
+- [Plump free icons](https://icones.js.org/collections/streamline-plump-meta.json): `streamline-plump`, 1499 icons, CC BY 4.0
+- [Sharp free icons](https://icones.js.org/collections/streamline-sharp-meta.json): `streamline-sharp`, 1500 icons, CC BY 4.0
+- [Kubai Line](https://icones.js.org/collections/kubai-line-meta.json): `kubai-line`, 1438 icons, MIT
+- [Kubai Two-tone](https://icones.js.org/collections/kubai-duotone-meta.json): `kubai-duotone`, 802 icons, MIT
+- [Mage Icons](https://icones.js.org/collections/mage-meta.json): `mage`, 1042 icons, Apache 2.0
+- [Stash Icons](https://icones.js.org/collections/stash-meta.json): `stash`, 982 icons, MIT
+- [Lineicons](https://icones.js.org/collections/lineicons-meta.json): `lineicons`, 606 icons, MIT
+- [WordPress Icons](https://icones.js.org/collections/wordpress-meta.json): `wordpress`, 338 icons, GPL
+- [Struq Icons](https://icones.js.org/collections/struq-meta.json): `struq`, 347 icons, MIT
+- [Matita](https://icones.js.org/collections/matita-meta.json): `matita`, 440 icons, MIT
+- [IconPark Outline](https://icones.js.org/collections/icon-park-outline-meta.json): `icon-park-outline`, 2658 icons, Apache 2.0
+- [IconPark Solid](https://icones.js.org/collections/icon-park-solid-meta.json): `icon-park-solid`, 1947 icons, Apache 2.0
+- [IconPark TwoTone](https://icones.js.org/collections/icon-park-twotone-meta.json): `icon-park-twotone`, 1944 icons, Apache 2.0
+- [Jam Icons](https://icones.js.org/collections/jam-meta.json): `jam`, 940 icons, MIT
+- [Cyber free icons](https://icones.js.org/collections/streamline-cyber-meta.json): `streamline-cyber`, 500 icons, CC BY 4.0
+- [Guidance](https://icones.js.org/collections/guidance-meta.json): `guidance`, 360 icons, CC BY 4.0
+- [Carbon](https://icones.js.org/collections/carbon-meta.json): `carbon`, 2644 icons, Apache 2.0
+- [IonIcons](https://icones.js.org/collections/ion-meta.json): `ion`, 1357 icons, MIT
+- [Famicons](https://icones.js.org/collections/famicons-meta.json): `famicons`, 1342 icons, MIT
+- [Ant Design Icons](https://icones.js.org/collections/ant-design-meta.json): `ant-design`, 848 icons, MIT
+- [Lsicon](https://icones.js.org/collections/lsicon-meta.json): `lsicon`, 716 icons, MIT
+- [Gravity UI Icons](https://icones.js.org/collections/gravity-ui-meta.json): `gravity-ui`, 816 icons, MIT
+- [CoreUI Free](https://icones.js.org/collections/cil-meta.json): `cil`, 554 icons, CC BY 4.0
+- [@icons](https://icones.js.org/collections/at-icons-meta.json): `at-icons`, 705 icons, MIT
+- [Element Plus](https://icones.js.org/collections/ep-meta.json): `ep`, 293 icons, MIT
+- [Charm Icons](https://icones.js.org/collections/charm-meta.json): `charm`, 261 icons, MIT
+- [Quill Icons](https://icones.js.org/collections/quill-meta.json): `quill`, 140 icons, MIT
+- [Bytesize Icons](https://icones.js.org/collections/bytesize-meta.json): `bytesize`, 101 icons, MIT
+- [Bootstrap Icons](https://icones.js.org/collections/bi-meta.json): `bi`, 2078 icons, MIT
+- [Pixel free icons](https://icones.js.org/collections/streamline-pixel-meta.json): `streamline-pixel`, 662 icons, CC BY 4.0
+- [Streamline Block](https://icones.js.org/collections/streamline-block-meta.json): `streamline-block`, 300 icons, CC BY 4.0
+- [Rivet Icons](https://icones.js.org/collections/rivet-icons-meta.json): `rivet-icons`, 210 icons, BSD 3-Clause
+- [Nimbus](https://icones.js.org/collections/nimbus-meta.json): `nimbus`, 140 icons, MIT
+- [FormKit Icons](https://icones.js.org/collections/formkit-meta.json): `formkit`, 144 icons, MIT
+- [Fluent UI System Icons](https://icones.js.org/collections/fluent-meta.json): `fluent`, 20015 icons, MIT
+- [Phosphor](https://icones.js.org/collections/ph-meta.json): `ph`, 9072 icons, MIT
+- [Pullo Icons](https://icones.js.org/collections/pullo-meta.json): `pullo`, 564 icons, MIT
+- [Energy Icons](https://icones.js.org/collections/energy-icons-meta.json): `energy-icons`, 8252 icons, MIT
+- [Glyphs](https://icones.js.org/collections/glyphs-meta.json): `glyphs`, 3452 icons, MIT
+- [Glyphs Poly](https://icones.js.org/collections/glyphs-poly-meta.json): `glyphs-poly`, 863 icons, MIT
+- [Teenyicons](https://icones.js.org/collections/teenyicons-meta.json): `teenyicons`, 1200 icons, MIT
+- [Clarity](https://icones.js.org/collections/clarity-meta.json): `clarity`, 1103 icons, MIT
+- [Freehand free icons](https://icones.js.org/collections/streamline-freehand-meta.json): `streamline-freehand`, 1000 icons, CC BY 4.0
+- [Siemens Industrial Experience Icons](https://icones.js.org/collections/ix-meta.json): `ix`, 1490 icons, MIT
+- [Octicons](https://icones.js.org/collections/octicon-meta.json): `octicon`, 782 icons, MIT
+- [Memory Icons](https://icones.js.org/collections/memory-meta.json): `memory`, 651 icons, Apache 2.0
+- [System UIcons](https://icones.js.org/collections/system-uicons-meta.json): `system-uicons`, 430 icons, Unlicense
+- [Radix Icons](https://icones.js.org/collections/radix-icons-meta.json): `radix-icons`, 332 icons, MIT
+- [Zondicons](https://icones.js.org/collections/zondicons-meta.json): `zondicons`, 297 icons, MIT
+- [uiw icons](https://icones.js.org/collections/uiw-meta.json): `uiw`, 214 icons, MIT
+- [CodeX Icons](https://icones.js.org/collections/codex-meta.json): `codex`, 222 icons, MIT
+- [Evil Icons](https://icones.js.org/collections/ei-meta.json): `ei`, 70 icons, MIT
+- [HeroIcons](https://icones.js.org/collections/heroicons-meta.json): `heroicons`, 1288 icons, MIT
+- [SidekickIcons](https://icones.js.org/collections/sidekickicons-meta.json): `sidekickicons`, 672 icons, MIT
+- [Garden SVG Icons](https://icones.js.org/collections/garden-meta.json): `garden`, 1491 icons, Apache 2.0
+- [Pepicons Pop!](https://icones.js.org/collections/pepicons-pop-meta.json): `pepicons-pop`, 1275 icons, CC BY 4.0
+- [Pepicons Print](https://icones.js.org/collections/pepicons-print-meta.json): `pepicons-print`, 1275 icons, CC BY 4.0
+- [Pepicons Pencil](https://icones.js.org/collections/pepicons-pencil-meta.json): `pepicons-pencil`, 1275 icons, CC BY 4.0
+- [Framework7 Icons](https://icones.js.org/collections/f7-meta.json): `f7`, 1253 icons, MIT
+- [Gitlab SVGs](https://icones.js.org/collections/pajamas-meta.json): `pajamas`, 410 icons, MIT
+- [Streamline](https://icones.js.org/collections/streamline-meta.json): `streamline`, 3000 icons, CC BY 4.0
+- [Flex free icons](https://icones.js.org/collections/streamline-flex-meta.json): `streamline-flex`, 1500 icons, CC BY 4.0
+- [Font Awesome Solid](https://icones.js.org/collections/fa7-solid-meta.json): `fa7-solid`, 2000 icons, CC BY 4.0
+- [Font Awesome Regular](https://icones.js.org/collections/fa7-regular-meta.json): `fa7-regular`, 272 icons, CC BY 4.0
+- [Pico-icon](https://icones.js.org/collections/picon-meta.json): `picon`, 824 icons, Open Font License
+- [OOUI](https://icones.js.org/collections/ooui-meta.json): `ooui`, 421 icons, MIT
+- [OpenSearch UI](https://icones.js.org/collections/oui-meta.json): `oui`, 437 icons, Apache 2.0
+- [NRK Core Icons](https://icones.js.org/collections/nrk-meta.json): `nrk`, 637 icons, CC BY 4.0
+- [Dinkie Icons](https://icones.js.org/collections/dinkie-icons-meta.json): `dinkie-icons`, 1198 icons, MIT
+- [Qlementine Icons](https://icones.js.org/collections/qlementine-icons-meta.json): `qlementine-icons`, 921 icons, MIT
+- [Ultimate color icons](https://icones.js.org/collections/streamline-ultimate-color-meta.json): `streamline-ultimate-color`, 998 icons, CC BY 4.0
+- [Plump color icons](https://icones.js.org/collections/streamline-plump-color-meta.json): `streamline-plump-color`, 1000 icons, CC BY 4.0
+- [Freehand color icons](https://icones.js.org/collections/streamline-freehand-color-meta.json): `streamline-freehand-color`, 1000 icons, CC BY 4.0
+- [Kameleon color icons](https://icones.js.org/collections/streamline-kameleon-color-meta.json): `streamline-kameleon-color`, 600 icons, CC BY 4.0
+- [Stickies color icons](https://icones.js.org/collections/streamline-stickies-color-meta.json): `streamline-stickies-color`, 200 icons, CC BY 4.0
+- [with icons Suite](https://icones.js.org/collections/withicons-suite-meta.json): `withicons-suite`, 1000 icons, MIT
+- [with icons Skeuo](https://icones.js.org/collections/withicons-skeuo-meta.json): `withicons-skeuo`, 1000 icons, MIT
+- [with icons Sticker](https://icones.js.org/collections/withicons-sticker-meta.json): `withicons-sticker`, 1000 icons, MIT
+- [with icons Pastel](https://icones.js.org/collections/withicons-pastel-meta.json): `withicons-pastel`, 1000 icons, MIT
+- [with icons Plush](https://icones.js.org/collections/withicons-plush-meta.json): `withicons-plush`, 1000 icons, MIT
+- [with icons Coquette](https://icones.js.org/collections/withicons-coquette-meta.json): `withicons-coquette`, 1000 icons, MIT
+- [with icons Anime](https://icones.js.org/collections/withicons-anime-meta.json): `withicons-anime`, 1000 icons, MIT
+- [with icons Gothic](https://icones.js.org/collections/withicons-gothic-meta.json): `withicons-gothic`, 1000 icons, MIT
+- [with icons Bauhaus](https://icones.js.org/collections/withicons-bauhaus-meta.json): `withicons-bauhaus`, 1000 icons, MIT
+- [with icons Glass](https://icones.js.org/collections/withicons-glass-meta.json): `withicons-glass`, 1000 icons, MIT
+- [with icons Kawaii](https://icones.js.org/collections/withicons-kawaii-meta.json): `withicons-kawaii`, 1000 icons, MIT
+- [with icons Luxe](https://icones.js.org/collections/withicons-luxe-meta.json): `withicons-luxe`, 1000 icons, MIT
+- [with icons Retro](https://icones.js.org/collections/withicons-retro-meta.json): `withicons-retro`, 1000 icons, MIT
+- [with icons Bento](https://icones.js.org/collections/withicons-bento-meta.json): `withicons-bento`, 1000 icons, MIT
+- [with icons Brutal](https://icones.js.org/collections/withicons-brutal-meta.json): `withicons-brutal`, 1000 icons, MIT
+- [with icons Chrome](https://icones.js.org/collections/withicons-chrome-meta.json): `withicons-chrome`, 1000 icons, MIT
+- [with icons Clay](https://icones.js.org/collections/withicons-clay-meta.json): `withicons-clay`, 1000 icons, MIT
+- [with icons Liquid](https://icones.js.org/collections/withicons-liquid-meta.json): `withicons-liquid`, 1000 icons, MIT
+- [Fluent UI System Color Icons](https://icones.js.org/collections/fluent-color-meta.json): `fluent-color`, 890 icons, MIT
+- [Streamline color](https://icones.js.org/collections/streamline-color-meta.json): `streamline-color`, 2000 icons, CC BY 4.0
+- [Flex color icons](https://icones.js.org/collections/streamline-flex-color-meta.json): `streamline-flex-color`, 1000 icons, CC BY 4.0
+- [Sharp color icons](https://icones.js.org/collections/streamline-sharp-color-meta.json): `streamline-sharp-color`, 1000 icons, CC BY 4.0
+- [Cyber color icons](https://icones.js.org/collections/streamline-cyber-color-meta.json): `streamline-cyber-color`, 500 icons, CC BY 4.0
+- [IconPark](https://icones.js.org/collections/icon-park-meta.json): `icon-park`, 2658 icons, Apache 2.0
+- [Marketeq](https://icones.js.org/collections/marketeq-meta.json): `marketeq`, 590 icons, MIT
+- [VSCode Icons](https://icones.js.org/collections/vscode-icons-meta.json): `vscode-icons`, 1770 icons, MIT
+- [Codicons](https://icones.js.org/collections/codicon-meta.json): `codicon`, 661 icons, CC BY 4.0
+- [Material Icon Theme](https://icones.js.org/collections/material-icon-theme-meta.json): `material-icon-theme`, 911 icons, MIT
+- [File Icons](https://icones.js.org/collections/file-icons-meta.json): `file-icons`, 930 icons, ISC
+- [Devicon](https://icones.js.org/collections/devicon-meta.json): `devicon`, 1209 icons, MIT
+- [Devicon Plain](https://icones.js.org/collections/devicon-plain-meta.json): `devicon-plain`, 864 icons, MIT
+- [Catppuccin Icons](https://icones.js.org/collections/catppuccin-meta.json): `catppuccin`, 656 icons, MIT
+- [Skill Icons](https://icones.js.org/collections/skill-icons-meta.json): `skill-icons`, 400 icons, MIT
+- [Google Cloud Icons](https://icones.js.org/collections/gcp-meta.json): `gcp`, 214 icons, Apache 2.0
+- [Kubernetes Icons](https://icones.js.org/collections/k8s-meta.json): `k8s`, 38 icons, Apache 2.0
+- [UnJS Logos](https://icones.js.org/collections/unjs-meta.json): `unjs`, 63 icons, Apache 2.0
+- [Simple Icons](https://icones.js.org/collections/simple-icons-meta.json): `simple-icons`, 3477 icons, CC0 1.0
+- [SVG Logos](https://icones.js.org/collections/logos-meta.json): `logos`, 2093 icons, CC0
+- [Logos free icons](https://icones.js.org/collections/streamline-logos-meta.json): `streamline-logos`, 1362 icons, CC BY 4.0
+- [CoreUI Brands](https://icones.js.org/collections/cib-meta.json): `cib`, 830 icons, CC0 1.0
+- [Font Awesome Brands](https://icones.js.org/collections/fa7-brands-meta.json): `fa7-brands`, 608 icons, CC BY 4.0
+- [Boxicons Brands](https://icones.js.org/collections/bxl-meta.json): `bxl`, 295 icons, MIT
+- [Nonicons](https://icones.js.org/collections/nonicons-meta.json): `nonicons`, 69 icons, MIT
+- [theSVG](https://icones.js.org/collections/thesvg-meta.json): `thesvg`, 3848 icons, MIT
+- [theSVG Color](https://icones.js.org/collections/thesvg-color-meta.json): `thesvg-color`, 5378 icons, MIT
+- [selfh.st/icons](https://icones.js.org/collections/selfhst-meta.json): `selfhst`, 7524 icons, CC BY 4.0
+- [Custom Brand Icons](https://icones.js.org/collections/cbi-meta.json): `cbi`, 1862 icons, CC BY-NC-SA 4.0
+- [Brandico](https://icones.js.org/collections/brandico-meta.json): `brandico`, 45 icons, CC BY SA
+- [Entypo+ Social](https://icones.js.org/collections/entypo-social-meta.json): `entypo-social`, 76 icons, CC BY-SA 4.0
+- [Web3 Icons](https://icones.js.org/collections/token-meta.json): `token`, 1798 icons, MIT
+- [Web3 Icons Branded](https://icones.js.org/collections/token-branded-meta.json): `token-branded`, 4103 icons, MIT
+- [Cryptocurrency Icons](https://icones.js.org/collections/cryptocurrency-meta.json): `cryptocurrency`, 483 icons, CC0 1.0
+- [Cryptocurrency Color Icons](https://icones.js.org/collections/cryptocurrency-color-meta.json): `cryptocurrency-color`, 483 icons, CC0 1.0
+- [OpenMoji](https://icones.js.org/collections/openmoji-meta.json): `openmoji`, 4549 icons, CC BY-SA 4.0
+- [Twitter Emoji](https://icones.js.org/collections/twemoji-meta.json): `twemoji`, 3988 icons, CC BY 4.0
+- [Noto Emoji](https://icones.js.org/collections/noto-meta.json): `noto`, 3729 icons, Apache 2.0
+- [Xero Emoji](https://icones.js.org/collections/xero-emoji-meta.json): `xero-emoji`, 3958 icons, CC BY 4.0
+- [Fluent Emoji Flat](https://icones.js.org/collections/fluent-emoji-flat-meta.json): `fluent-emoji-flat`, 3145 icons, MIT
+- [Fluent Emoji High Contrast](https://icones.js.org/collections/fluent-emoji-high-contrast-meta.json): `fluent-emoji-high-contrast`, 1595 icons, MIT
+- [Noto Emoji (v1)](https://icones.js.org/collections/noto-v1-meta.json): `noto-v1`, 2162 icons, Apache 2.0
+- [Emoji One (Colored)](https://icones.js.org/collections/emojione-meta.json): `emojione`, 1834 icons, CC BY 4.0
+- [Emoji One (Monotone)](https://icones.js.org/collections/emojione-monotone-meta.json): `emojione-monotone`, 1403 icons, CC BY 4.0
+- [Emoji One (v1)](https://icones.js.org/collections/emojione-v1-meta.json): `emojione-v1`, 1262 icons, CC BY-SA 4.0
+- [Firefox OS Emoji](https://icones.js.org/collections/fxemoji-meta.json): `fxemoji`, 1034 icons, Apache 2.0
+- [Streamline Emojis](https://icones.js.org/collections/streamline-emojis-meta.json): `streamline-emojis`, 787 icons, CC BY 4.0
+- [Pinhead Map Icons](https://icones.js.org/collections/pinhead-meta.json): `pinhead`, 2938 icons, CC0
+- [Röntgen](https://icones.js.org/collections/roentgen-meta.json): `roentgen`, 574 icons, CC BY 4.0
+- [Maki](https://icones.js.org/collections/maki-meta.json): `maki`, 215 icons, CC0
+- [Temaki](https://icones.js.org/collections/temaki-meta.json): `temaki`, 557 icons, CC0
+- [Font-GIS](https://icones.js.org/collections/gis-meta.json): `gis`, 367 icons, CC BY 4.0
+- [Map Icons](https://icones.js.org/collections/map-meta.json): `map`, 167 icons, Open Font License
+- [GeoGlyphs](https://icones.js.org/collections/geo-meta.json): `geo`, 30 icons, MIT
+- [OSM Icons](https://icones.js.org/collections/osmic-meta.json): `osmic`, 169 icons, CC0 1.0
+- [Circle Flags](https://icones.js.org/collections/circle-flags-meta.json): `circle-flags`, 445 icons, MIT
+- [Flag Icons](https://icones.js.org/collections/flag-meta.json): `flag`, 542 icons, MIT
+- [Tabler Flags](https://icones.js.org/collections/tabler-flags-meta.json): `tabler-flags`, 297 icons, MIT
+- [Flagpack](https://icones.js.org/collections/flagpack-meta.json): `flagpack`, 254 icons, MIT
+- [CoreUI Flags](https://icones.js.org/collections/cif-meta.json): `cif`, 199 icons, CC0 1.0
+- [with icons Halloween](https://icones.js.org/collections/withicons-halloween-meta.json): `withicons-halloween`, 1000 icons, MIT
+- [with icons Christmas](https://icones.js.org/collections/withicons-christmas-meta.json): `withicons-christmas`, 1000 icons, MIT
+- [with icons Cunar](https://icones.js.org/collections/withicons-lunar-meta.json): `withicons-lunar`, 1000 icons, MIT
+- [with icons Rangoli](https://icones.js.org/collections/withicons-rangoli-meta.json): `withicons-rangoli`, 1000 icons, MIT
+- [with icons Utsav](https://icones.js.org/collections/withicons-utsav-meta.json): `withicons-utsav`, 1000 icons, MIT
+- [with icons Valentine](https://icones.js.org/collections/withicons-valentine-meta.json): `withicons-valentine`, 1000 icons, MIT
+- [with icons Dock](https://icones.js.org/collections/withicons-dock-meta.json): `withicons-dock`, 1000 icons, MIT
+- [Game Icons](https://icones.js.org/collections/game-icons-meta.json): `game-icons`, 4133 icons, CC BY 3.0
+- [FontAudio](https://icones.js.org/collections/fad-meta.json): `fad`, 155 icons, CC BY 4.0
+- [Academicons](https://icones.js.org/collections/academicons-meta.json): `academicons`, 158 icons, Open Font License
+- [Weather Icons](https://icones.js.org/collections/wi-meta.json): `wi`, 219 icons, Open Font License
+- [Medical Icons](https://icones.js.org/collections/medical-icon-meta.json): `medical-icon`, 144 icons, MIT
+- [Covid Icons](https://icones.js.org/collections/covid-meta.json): `covid`, 142 icons, CC BY 4.0
+- [Ginetex Care Symbols](https://icones.js.org/collections/ginetex-meta.json): `ginetex`, 50 icons, MIT
+- [Esoteric Icons](https://icones.js.org/collections/esoteric-meta.json): `esoteric`, 64 icons, CC BY 4.0
+- [EVicons](https://icones.js.org/collections/evicons-meta.json): `evicons`, 92 icons, MIT
+- [Arcticons](https://icones.js.org/collections/arcticons-meta.json): `arcticons`, 15457 icons, CC BY-SA 4.0
+- [Health Icons](https://icones.js.org/collections/healthicons-meta.json): `healthicons`, 2126 icons, MIT
+- [Memes](https://icones.js.org/collections/streamline-memes-meta.json): `streamline-memes`, 84 icons, CC BY 4.0
+- [with icons Soft 3D](https://icones.js.org/collections/withicons-soft3d-meta.json): `withicons-soft3d`, 1000 icons, MIT
+- [Meteocons](https://icones.js.org/collections/meteocons-meta.json): `meteocons`, 447 icons, MIT
+- [Iconito Food](https://icones.js.org/collections/iconito-meta.json): `iconito`, 120 icons, MIT
+- [Line Awesome](https://icones.js.org/collections/la-meta.json): `la`, 1544 icons, Apache 2.0
+- [Eva Icons](https://icones.js.org/collections/eva-meta.json): `eva`, 490 icons, MIT
+- [coolicons v4](https://icones.js.org/collections/ci-meta.json): `ci`, 442 icons, CC BY 4.0
+- [Dashicons](https://icones.js.org/collections/dashicons-meta.json): `dashicons`, 342 icons, GPL
+- [Flat Color Icons](https://icones.js.org/collections/flat-color-icons-meta.json): `flat-color-icons`, 329 icons, MIT
+- [Entypo+](https://icones.js.org/collections/entypo-meta.json): `entypo`, 321 icons, CC BY-SA 4.0
+- [Foundation](https://icones.js.org/collections/foundation-meta.json): `foundation`, 283 icons, MIT
+- [Raphael](https://icones.js.org/collections/raphael-meta.json): `raphael`, 266 icons, MIT
+- [Icons8 Windows 10 Icons](https://icones.js.org/collections/icons8-meta.json): `icons8`, 234 icons, MIT
+- [Innowatio Font](https://icones.js.org/collections/iwwa-meta.json): `iwwa`, 105 icons, Apache 2.0
+- [Gala Icons](https://icones.js.org/collections/gala-meta.json): `gala`, 51 icons, GPL
+- [HeroIcons v1 Outline](https://icones.js.org/collections/heroicons-outline-meta.json): `heroicons-outline`, 230 icons, MIT
+- [HeroIcons v1 Solid](https://icones.js.org/collections/heroicons-solid-meta.json): `heroicons-solid`, 230 icons, MIT
+- [BoxIcons v2](https://icones.js.org/collections/bx-meta.json): `bx`, 814 icons, MIT
+- [BoxIcons v2 Solid](https://icones.js.org/collections/bxs-meta.json): `bxs`, 665 icons, MIT
+- [Font Awesome 6 Solid](https://icones.js.org/collections/fa6-solid-meta.json): `fa6-solid`, 1402 icons, CC BY 4.0
+- [Font Awesome 6 Regular](https://icones.js.org/collections/fa6-regular-meta.json): `fa6-regular`, 163 icons, CC BY 4.0
+- [Font Awesome 6 Brands](https://icones.js.org/collections/fa6-brands-meta.json): `fa6-brands`, 495 icons, CC BY 4.0
+- [Font Awesome 5 Solid](https://icones.js.org/collections/fa-solid-meta.json): `fa-solid`, 1001 icons, CC BY 4.0
+- [Font Awesome 5 Regular](https://icones.js.org/collections/fa-regular-meta.json): `fa-regular`, 151 icons, CC BY 4.0
+- [Font Awesome 5 Brands](https://icones.js.org/collections/fa-brands-meta.json): `fa-brands`, 457 icons, CC BY 4.0
+- [Font Awesome 4](https://icones.js.org/collections/fa-meta.json): `fa`, 678 icons, Open Font License
+- [Fluent UI MDL2](https://icones.js.org/collections/fluent-mdl2-meta.json): `fluent-mdl2`, 1735 icons, MIT
+- [Fontisto](https://icones.js.org/collections/fontisto-meta.json): `fontisto`, 615 icons, MIT
+- [IcoMoon Free](https://icones.js.org/collections/icomoon-free-meta.json): `icomoon-free`, 491 icons, GPL
+- [Subway Icon Set](https://icones.js.org/collections/subway-meta.json): `subway`, 306 icons, CC BY 4.0
+- [Open Iconic](https://icones.js.org/collections/oi-meta.json): `oi`, 223 icons, MIT
+- [Icons8 Windows 8 Icons](https://icones.js.org/collections/wpf-meta.json): `wpf`, 200 icons, MIT
+- [Simple line icons](https://icones.js.org/collections/simple-line-icons-meta.json): `simple-line-icons`, 189 icons, MIT
+- [Elegant](https://icones.js.org/collections/et-meta.json): `et`, 100 icons, GPL 3.0
+- [Elusive Icons](https://icones.js.org/collections/el-meta.json): `el`, 304 icons, Open Font License
+- [Vaadin Icons](https://icones.js.org/collections/vaadin-meta.json): `vaadin`, 636 icons, Apache 2.0
+- [Grommet Icons](https://icones.js.org/collections/grommet-icons-meta.json): `grommet-icons`, 636 icons, Apache 2.0

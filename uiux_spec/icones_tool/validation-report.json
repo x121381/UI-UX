@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "activeCollections": 273,
+  "activeIcons": 581464,
+  "aliases": 105,
+  "cachedSvg": 108,
+  "missingPreferred": {},
+  "searchFailures": {},
+  "styleChecks": {
+    "线性删除": [
+      "lucide:trash",
+      "tabler:trash",
+      "mdi:delete-outline",
+      "lucide:delete",
+      "heroicons:trash"
+    ],
+    "实心删除": [
+      "mdi:delete",
+      "fa6-solid:trash",
+      "material-symbols:delete",
+      "fa:trash",
+      "la:trash"
+    ],
+    "彩色 github": [
+      "logos:github",
+      "openmoji:github",
+      "devicon:github",
+      "selfhst:github",
+      "icon-park:github"
+    ]
+  },
+  "invalidSvg": [],
+  "failures": [],
+  "metadataBytes": 16405542,
+  "aliasBytes": 12449
+}

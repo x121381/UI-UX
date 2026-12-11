@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "https://github.com/x121381/icones.git",
+  "sourceCommit": "ffb44d2772958129cbda3dedd4a31114caa1ad1d",
+  "metadataSource": "https://icones.js.org/collections-meta.json",
+  "generatedDate": "2026-12-11",
+  "activeCollections": 273,
+  "activeIcons": 581464,
+  "chineseAliases": 105,
+  "cachedSvg": 108,
+  "offlineCollections": [
+    "line-md",
+    "logos",
+    "lucide",
+    "mdi",
+    "ph",
+    "solar",
+    "struq",
+    "svg-spinners",
+    "tabler"
+  ],
+  "defaultStyleCollections": {
+    "Line": ["lucide", "tabler", "heroicons", "carbon", "ph", "solar", "mdi"],
+    "Filled": ["mdi", "tabler", "ph", "solar", "heroicons", "fa6-solid", "material-symbols"],
+    "Duotone": ["ph", "solar", "icon-park-twotone", "stash", "si"],
+    "Color": ["logos", "fluent-color", "noto", "twemoji", "emojione", "openmoji"],
+    "Pixel": ["pixelarticons", "pixel", "streamline-pixel", "memory"],
+    "Animated": ["line-md", "svg-spinners", "eos-icons", "struq"]
+  },
+  "validation": {
+    "passed": true,
+    "missingPreferred": 0,
+    "searchFailures": 0,
+    "invalidSvg": 0
+  },
+  "tool": "icones.py",
+  "aliases": "icon_aliases.json",
+  "quickstart": "../../图标调用速查.md"
+}
