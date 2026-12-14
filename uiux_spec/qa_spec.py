@@ -39,6 +39,11 @@ def main():
     check("二级标题覆盖充分", len(h2) >= 100, len(h2))
     check("正文与表格规模", len(paras) >= 700 and len(doc.tables) >= 90, "%d 段 / %d 表" % (len(paras), len(doc.tables)))
     check("无目录占位或 TODO", "【目录占位】" not in text and not re.search(r"\bTODO\b|待补充|lorem ipsum", text, re.I))
+    all_text = text + "\n" + "\n".join(cell.text for table in doc.tables for row in table.rows for cell in row.cells)
+    commercial_terms = ["需求意图与参考证据", "商业级 UI/UX 七维主动审计", "商业级任务最终交付说明", "真实浏览器"]
+    check("商业级审计与重构内容完整", all(term in all_text for term in commercial_terms) and "19.6 主动审计与根因修复" in h2 and "19.7 重构实施闭环" in h2)
+    check("缺陷与规则分级统一", "P0 阻断" in all_text and "R0" in all_text and "S0 阻断" not in all_text)
+    check("质量门禁数量同步", "表 21-1 UI/UX 交付验收清单（32 项）" in text)
 
     toc = []
     for p in paras:

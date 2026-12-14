@@ -4,7 +4,7 @@
     {
       "check": "DOCX 存在且非空",
       "pass": true,
-      "evidence": "178269"
+      "evidence": "185480"
     },
     {
       "check": "24 个编号章节且连续",
@@ -14,12 +14,12 @@
     {
       "check": "二级标题覆盖充分",
       "pass": true,
-      "evidence": "141"
+      "evidence": "144"
     },
     {
       "check": "正文与表格规模",
       "pass": true,
-      "evidence": "976 段 / 101 表"
+      "evidence": "1009 段 / 105 表"
     },
     {
       "check": "无目录占位或 TODO",
@@ -27,19 +27,34 @@
       "evidence": ""
     },
     {
+      "check": "商业级审计与重构内容完整",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "check": "缺陷与规则分级统一",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "check": "质量门禁数量同步",
+      "pass": true,
+      "evidence": ""
+    },
+    {
       "check": "目录已生成且条目数匹配",
       "pass": true,
-      "evidence": "167 / 167"
+      "evidence": "170 / 170"
     },
     {
       "check": "目录每项均有真实页码",
       "pass": true,
-      "evidence": "167"
+      "evidence": "170"
     },
     {
       "check": "目录页码顺序有效",
       "pass": true,
-      "evidence": "[2, 2, 9]…[88, 89, 89]"
+      "evidence": "[2, 2, 9]…[91, 92, 92]"
     },
     {
       "check": "目录含第 1 与第 24 章",
@@ -79,12 +94,12 @@
     {
       "check": "页脚总页数已刷新",
       "pass": true,
-      "evidence": "['第 ', '2', ' 页 / 共 ', '89', ' 页']"
+      "evidence": "['第 ', '2', ' 页 / 共 ', '92', ' 页']"
     },
     {
       "check": "PDF 已导出且有有效签名",
       "pass": true,
-      "evidence": "899090"
+      "evidence": "919526"
     },
     {
       "check": "v2.0 源文件保持原大小",
@@ -128,28 +143,28 @@
     "tocLast": [
       {
         "style": "toc 2",
-        "text": "24.1 本次五仓库源码研究\t87",
-        "page": 87
+        "text": "24.1 本次五仓库源码研究\t90",
+        "page": 90
       },
       {
         "style": "toc 2",
-        "text": "24.2 原有辅助工程参考\t88",
-        "page": 88
+        "text": "24.2 原有辅助工程参考\t91",
+        "page": 91
       },
       {
         "style": "toc 2",
-        "text": "24.3 证据到章节的映射\t88",
-        "page": 88
+        "text": "24.3 证据到章节的映射\t91",
+        "page": 91
       },
       {
         "style": "toc 2",
-        "text": "24.4 术语表\t89",
-        "page": 89
+        "text": "24.4 术语表\t92",
+        "page": 92
       },
       {
         "style": "toc 2",
-        "text": "24.5 最简执行口径\t89",
-        "page": 89
+        "text": "24.5 最简执行口径\t92",
+        "page": 92
       }
     ],
     "tocChapters": [
@@ -175,122 +190,122 @@
       },
       {
         "style": "toc 1",
-        "text": "3 色彩与主题 Token\t17",
-        "page": 17
+        "text": "3 色彩与主题 Token\t18",
+        "page": 18
       },
       {
         "style": "toc 1",
-        "text": "4 字体与排版\t22",
-        "page": 22
+        "text": "4 字体与排版\t23",
+        "page": 23
       },
       {
         "style": "toc 1",
-        "text": "5 间距、尺寸、圆角与层级\t26",
-        "page": 26
+        "text": "5 间距、尺寸、圆角与层级\t27",
+        "page": 27
       },
       {
         "style": "toc 1",
-        "text": "6 图标与图形语言\t30",
-        "page": 30
+        "text": "6 图标与图形语言\t31",
+        "page": 31
       },
       {
         "style": "toc 1",
-        "text": "7 应用外壳、导航与自主布局\t33",
-        "page": 33
+        "text": "7 应用外壳、导航与自主布局\t34",
+        "page": 34
       },
       {
         "style": "toc 1",
-        "text": "8 响应式、容器查询与上下文保持\t36",
-        "page": 36
+        "text": "8 响应式、容器查询与上下文保持\t37",
+        "page": 37
       },
       {
         "style": "toc 1",
-        "text": "9 组件行为合同\t39",
-        "page": 39
+        "text": "9 组件行为合同\t40",
+        "page": 40
       },
       {
         "style": "toc 1",
-        "text": "10 表单与数据输入\t43",
-        "page": 43
+        "text": "10 表单与数据输入\t44",
+        "page": 44
       },
       {
         "style": "toc 1",
-        "text": "11 数据、表格与专业视图\t46",
-        "page": 46
+        "text": "11 数据、表格与专业视图\t47",
+        "page": 47
       },
       {
         "style": "toc 1",
-        "text": "12 加载、空态、错误与高风险操作\t49",
-        "page": 49
+        "text": "12 加载、空态、错误与高风险操作\t50",
+        "page": 50
       },
       {
         "style": "toc 1",
-        "text": "13 动效、转场与滚动稳定性\t53",
-        "page": 53
+        "text": "13 动效、转场与滚动稳定性\t54",
+        "page": 54
       },
       {
         "style": "toc 1",
-        "text": "14 移动端、触摸与桌面多输入\t57",
-        "page": 57
+        "text": "14 移动端、触摸与桌面多输入\t58",
+        "page": 58
       },
       {
         "style": "toc 1",
-        "text": "15 AI Agent 与自动化\t60",
-        "page": 60
+        "text": "15 AI Agent 与自动化\t61",
+        "page": 61
       },
       {
         "style": "toc 1",
-        "text": "16 文案、国际化与无障碍\t63",
-        "page": 63
+        "text": "16 文案、国际化与无障碍\t64",
+        "page": 64
       },
       {
         "style": "toc 1",
-        "text": "17 性能与感知性能\t66",
-        "page": 66
+        "text": "17 性能与感知性能\t67",
+        "page": 67
       },
       {
         "style": "toc 1",
-        "text": "18 安全、隐私与信任界面\t68",
-        "page": 68
+        "text": "18 安全、隐私与信任界面\t69",
+        "page": 69
       },
       {
         "style": "toc 1",
-        "text": "19 自主设计执行流程\t71",
-        "page": 71
+        "text": "19 自主设计执行流程\t72",
+        "page": 72
       },
       {
         "style": "toc 1",
-        "text": "20 交付物、协作与设计系统治理\t74",
-        "page": 74
-      },
-      {
-        "style": "toc 1",
-        "text": "21 质量门禁与测试矩阵\t77",
+        "text": "20 交付物、协作与设计系统治理\t77",
         "page": 77
       },
       {
         "style": "toc 1",
-        "text": "22 既有项目迁移与采用路线\t80",
+        "text": "21 质量门禁与测试矩阵\t80",
         "page": 80
       },
       {
         "style": "toc 1",
-        "text": "23 附录：Token 参考实现\t83",
+        "text": "22 既有项目迁移与采用路线\t83",
         "page": 83
       },
       {
         "style": "toc 1",
-        "text": "24 研究依据、参考仓库与术语\t87",
-        "page": 87
+        "text": "23 附录：Token 参考实现\t86",
+        "page": 86
+      },
+      {
+        "style": "toc 1",
+        "text": "24 研究依据、参考仓库与术语\t90",
+        "page": 90
       }
     ],
-    "dataTables": 84,
+    "dataTables": 87,
     "counts": {
-      "paragraphs": 976,
+      "paragraphs": 1009,
       "h1": 26,
-      "h2": 141,
-      "tables": 101,
-      "toc": 167
+      "h2": 144,
+      "tables": 105,
+      "toc": 170
     }
   }
 }
